@@ -1,5 +1,86 @@
 # Deep Learning — Atividade MLP
 
+## Exercício 1
+
+**Objetivo.** Mostrar, na prática, como funciona um MLP 2–2–1 com `tanh` e MSE em um único exemplo: fazer o forward, calcular a loss, voltar com o backward para obter os gradientes e, por fim, atualizar os pesos (um passo de aprendizado).
+
+**O que eu fiz**
+- Fixei x, y e os pesos/bias exatamente como no enunciado.
+- Deixei todas as contas explícitas no código e registrei os valores finais para conferência.
+
+**O que aconteceu**
+- O forward e a loss saíram como esperado para esses parâmetros.
+- Os gradientes ficaram consistentes e, após um único passo de atualização, os pesos/bias mudaram na direção certa, confirmando que o backprop e a regra de atualização estão corretos.
+
+
+**Dados**
+- ENTRADAS
+x:
+ [[ 0.5]
+ [-0.2]]
+y: 1.0
+
+- PARÂMETROS (iniciais)
+W1:
+ [[ 0.3 -0.1]
+ [ 0.2  0.4]]
+b1:
+ [[ 0.1]
+ [-0.2]]
+W2:
+ [[ 0.5 -0.3]]
+b2:
+ [[0.2]]
+
+- FORWARD (propagação)
+z1:
+ [[ 0.27]
+ [-0.18]]
+h1 = tanh(z1):
+ [[ 0.2636248355]
+ [-0.1780808681]]
+u2 = W2@h1 + b2:
+ [[0.3852366782]]
+yhat = tanh(u2): 0.367246562645108
+
+- LOSS
+L = (y - yhat)^2: 0.4003769124844312
+
+- gradientes
+dL/dyhat: -1.265506874709784
+dL/du2: -1.0948279147135995
+dW2:
+ [[-0.2886238289  0.1949679055]]
+db2:
+ [[-1.0948279147]]
+dL/dh1:
+ [[-0.5474139574]
+ [ 0.3284483744]]
+dL/dz1:
+ [[-0.5093697527]
+ [ 0.3180323583]]
+dW1:
+ [[-0.2546848763  0.1018739505]
+ [ 0.1590161791 -0.0636064717]]
+db1:
+ [[-0.5093697527]
+ [ 0.3180323583]]
+
+- PARÂMETROS ATUALIZADOS (eta = 0.1)
+W2_novo:
+ [[ 0.5288623829 -0.3194967905]]
+b2_novo:
+ [[0.3094827915]]
+W1_novo:
+ [[ 0.3254684876 -0.1101873951]
+ [ 0.1840983821  0.4063606472]]
+b1_novo:
+ [[ 0.1509369753]
+ [-0.2318032358]]
+
+
+---
+
 ## Exercício 2
 
 ```python
@@ -104,23 +185,23 @@ plt.show()
 ```
 
 **Dados:**
-- epoch    1 | loss 0.7298 | acc 0.203
-- epoch   40 | loss 0.1874 | acc 0.991
-- epoch   80 | loss 0.0898 | acc 0.994
-- epoch  120 | loss 0.0566 | acc 0.996
-- epoch  160 | loss 0.0408 | acc 0.998
-- epoch  200 | loss 0.0319 | acc 0.998
-- epoch  240 | loss 0.0263 | acc 0.998
-- epoch  280 | loss 0.0225 | acc 0.998
-- epoch  320 | loss 0.0197 | acc 0.998
-- epoch  360 | loss 0.0176 | acc 0.998
-- epoch  400 | loss 0.0160 | acc 0.998
+epoch    1 | loss 0.7298 | acc 0.203
+epoch   40 | loss 0.1874 | acc 0.991
+epoch   80 | loss 0.0898 | acc 0.994
+epoch  120 | loss 0.0566 | acc 0.996
+epoch  160 | loss 0.0408 | acc 0.998
+epoch  200 | loss 0.0319 | acc 0.998
+epoch  240 | loss 0.0263 | acc 0.998
+epoch  280 | loss 0.0225 | acc 0.998
+epoch  320 | loss 0.0197 | acc 0.998
+epoch  360 | loss 0.0176 | acc 0.998
+epoch  400 | loss 0.0160 | acc 0.998
 - treino: 0.998
 - teste: 1.000
 
 
 **Imagem:**
-- ![Ex2 imagem](./exercicio_2.png)
+![Ex2 imagem](./exercicio_2.png)
 
 ---
 
@@ -249,22 +330,22 @@ plt.show()
 
 ```
 **Dados**
-- epoch    1 | loss 1.1516 | acc 0.372
-- epoch   40 | loss 0.8076 | acc 0.641
-- epoch   80 | loss 0.7779 | acc 0.641
-- epoch  120 | loss 0.7628 | acc 0.652
-- epoch  160 | loss 0.7490 | acc 0.653
-- epoch  200 | loss 0.7347 | acc 0.663
-- epoch  240 | loss 0.7198 | acc 0.676
-- epoch  280 | loss 0.7043 | acc 0.695
-- epoch  320 | loss 0.6885 | acc 0.713
-- epoch  360 | loss 0.6727 | acc 0.726
-- epoch  400 | loss 0.6572 | acc 0.732
+epoch    1 | loss 1.1516 | acc 0.372
+epoch   40 | loss 0.8076 | acc 0.641
+epoch   80 | loss 0.7779 | acc 0.641
+epoch  120 | loss 0.7628 | acc 0.652
+epoch  160 | loss 0.7490 | acc 0.653
+epoch  200 | loss 0.7347 | acc 0.663
+epoch  240 | loss 0.7198 | acc 0.676
+epoch  280 | loss 0.7043 | acc 0.695
+epoch  320 | loss 0.6885 | acc 0.713
+epoch  360 | loss 0.6727 | acc 0.726
+epoch  400 | loss 0.6572 | acc 0.732
 - treino: 0.732
 - teste: 0.727
 
 **Imagens**
-- ![Ex3 imagem](./exercicio_3.png)
+![Ex3 imagem](./exercicio_3.png)
 
 
 ---
@@ -399,19 +480,19 @@ plt.tight_layout()
 plt.show()
 ```
 **Dados**
-- epoch    1 | loss 1.2365 | acc 0.234
-- epoch   40 | loss 0.7762 | acc 0.643
-- epoch   80 | loss 0.7503 | acc 0.659
-- epoch  120 | loss 0.7272 | acc 0.676
-- epoch  160 | loss 0.7015 | acc 0.687
-- epoch  200 | loss 0.6728 | acc 0.717
-- epoch  240 | loss 0.6431 | acc 0.733
-- poch  280 | loss 0.6149 | acc 0.746
-- epoch  320 | loss 0.5901 | acc 0.753
-- epoch  360 | loss 0.5696 | acc 0.762
-- epoch  400 | loss 0.5528 | acc 0.762
+epoch    1 | loss 1.2365 | acc 0.234
+epoch   40 | loss 0.7762 | acc 0.643
+epoch   80 | loss 0.7503 | acc 0.659
+epoch  120 | loss 0.7272 | acc 0.676
+epoch  160 | loss 0.7015 | acc 0.687
+epoch  200 | loss 0.6728 | acc 0.717
+epoch  240 | loss 0.6431 | acc 0.733
+poch  280 | loss 0.6149 | acc 0.746
+epoch  320 | loss 0.5901 | acc 0.753
+epoch  360 | loss 0.5696 | acc 0.762
+epoch  400 | loss 0.5528 | acc 0.762
 - treino: 0.762
 - teste: 0.767
 
 **Imagens**
-- ![Ex4 imagem](./exercicio_4.png)
+![Ex4 imagem](./exercicio_4.png)
